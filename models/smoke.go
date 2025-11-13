@@ -13,6 +13,10 @@ import (
 
 func Smoke(cfg config.Config) {
 	rand.Seed(time.Now().Unix())
+
+	// Override prefix for smoke command
+	cfg.Out.Prefix = "smoke"
+
 	c := generativeart.NewCanva(cfg.Canvas.Width, cfg.Canvas.Height)
 	c.SetBackground(common.Black)
 	c.SetLineWidth(1.0)
@@ -22,5 +26,7 @@ func Smoke(cfg config.Config) {
 	c.SetIterations(4)
 	c.FillBackground()
 	c.Draw(arts.NewSilkSmoke(400, 20, 0.2, 2, 10, 30, false))
-	c.ToPNG(cfg.OutURL())
+	if err := c.ToPNG(cfg.OutURL()); err != nil {
+		panic(err)
+	}
 }

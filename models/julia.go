@@ -24,5 +24,7 @@ func Julia(cfg config.Config) {
 	c.SetColorSchema(util.RnColorScheme())
 	c.FillBackground()
 	c.Draw(arts.NewJulia(julia1, 40, 1.5, 1.5))
-	c.ToPNG(cfg.OutURL())
+	if err := c.ToPNG(cfg.OutURL()); err != nil {
+		panic(err)
+	}
 }

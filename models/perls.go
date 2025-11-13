@@ -19,7 +19,9 @@ func Perls(cfg config.Config) string {
 
 	cfg.Out.Prefix = "perls"
 	url := cfg.OutURL()
-	c.ToPNG(url)
+	if err := c.ToPNG(url); err != nil {
+		panic(err)
+	}
 
 	return url
 }

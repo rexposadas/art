@@ -19,9 +19,11 @@ func RandomShapes(cfg config.Config) string {
 
 	c.Draw(arts.NewRandomShape(util.Rn(130, 170)))
 
-	cfg.Out.Prefix = "random-shapes"
+	cfg.Out.Prefix = "squares"
 	url := cfg.OutURL()
-	c.ToPNG(url)
+	if err := c.ToPNG(url); err != nil {
+		panic(err)
+	}
 
 	return url
 }
