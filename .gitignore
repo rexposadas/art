@@ -8,3 +8,6 @@ coverage.html
 # Build artifacts
 dist/
 bin/
+
+# Generated output
+output/

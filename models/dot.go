@@ -11,13 +11,13 @@ import (
 )
 
 func Dot(cfg config.Config) string {
-	if cfg.Canvas.Width < 2080 {
-		log.Printf("Canvas width is too small. Minimum is 2080. Got %d", cfg.Canvas.Width)
+	if cfg.Canvas.Width < 512 {
+		log.Printf("Canvas width is too small. Minimum is 512. Got %d", cfg.Canvas.Width)
 		return ""
 	}
 
-	if cfg.Canvas.Height < 2080 {
-		log.Printf("Canvas height is too small. Minimum is 2080. Got %d", cfg.Canvas.Height)
+	if cfg.Canvas.Height < 512 {
+		log.Printf("Canvas height is too small. Minimum is 512. Got %d", cfg.Canvas.Height)
 		return ""
 	}
 
