@@ -20,7 +20,9 @@ func Hole(cfg config.Config) string {
 
 	cfg.Out.Prefix = "hole"
 	url := cfg.OutURL()
-	c.ToPNG(url)
+	if err := c.ToPNG(url); err != nil {
+		panic(err)
+	}
 
 	return url
 }

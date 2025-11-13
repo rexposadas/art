@@ -21,7 +21,9 @@ func SpiralSquare(cfg config.Config) string {
 
 	cfg.Out.Prefix = "spiral"
 	out := cfg.OutURL()
-	c.ToPNG(out)
+	if err := c.ToPNG(out); err != nil {
+		panic(err)
+	}
 
 	return out
 }

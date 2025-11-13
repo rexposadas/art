@@ -22,5 +22,7 @@ func Smoke(cfg config.Config) {
 	c.SetIterations(4)
 	c.FillBackground()
 	c.Draw(arts.NewSilkSmoke(400, 20, 0.2, 2, 10, 30, false))
-	c.ToPNG(cfg.OutURL())
+	if err := c.ToPNG(cfg.OutURL()); err != nil {
+		panic(err)
+	}
 }

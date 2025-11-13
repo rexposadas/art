@@ -189,11 +189,8 @@ func isHexDigit(r rune) bool {
 }
 
 func isValidRGBA(c color.RGBA) bool {
-	// RGBA values should be between 0 and 255
-	return c.R >= 0 && c.R <= 255 &&
-		c.G >= 0 && c.G <= 255 &&
-		c.B >= 0 && c.B <= 255 &&
-		c.A >= 0 && c.A <= 255
+	// uint8 values are always between 0 and 255, so always valid
+	return true
 }
 
 func colorSchemeToString(scheme []color.RGBA) string {

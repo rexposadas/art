@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -10,9 +11,9 @@ func TestDefault(t *testing.T) {
 	cfg := Default()
 
 	tests := []struct {
-		name     string
-		check    func(Config) bool
-		errMsg   string
+		name   string
+		check  func(Config) bool
+		errMsg string
 	}{
 		{
 			name: "has valid output prefix",
@@ -174,7 +175,8 @@ func TestOutURL(t *testing.T) {
 		{
 			name: "output URL contains directory",
 			check: func(u string) bool {
-				return filepath.HasPrefix(u, tmpDir)
+				rel, err := filepath.Rel(tmpDir, u)
+				return err == nil && !strings.HasPrefix(rel, "..")
 			},
 			desc: "path should start with temp directory",
 		},
@@ -223,7 +225,11 @@ func TestOutURLWithEmptyDir(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to get current directory: %v", err)
 	}
-	defer os.Chdir(oldCwd)
+	defer func() {
+		if err := os.Chdir(oldCwd); err != nil {
+			t.Logf("failed to restore directory: %v", err)
+		}
+	}()
 
 	if err := os.Chdir(tmpDir); err != nil {
 		t.Fatalf("failed to change directory: %v", err)

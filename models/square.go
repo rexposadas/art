@@ -21,7 +21,9 @@ func RandomShapes(cfg config.Config) string {
 
 	cfg.Out.Prefix = "random-shapes"
 	url := cfg.OutURL()
-	c.ToPNG(url)
+	if err := c.ToPNG(url); err != nil {
+		panic(err)
+	}
 
 	return url
 }
