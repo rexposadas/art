@@ -101,9 +101,8 @@ The CLI supports the following art generation commands:
 | **hole** | Hole/void patterns | Default | `./art hole` |
 | **julia** | Julia set fractals | Default | `./art julia` |
 | **perls** | Pearl-like designs | Default | `./art perls` |
-| **random-shapes** | Random geometric shapes | Default | `./art random-shapes` |
 | **smoke** | Smoke/fire effects | Default | `./art smoke` |
-| **squares** | Square patterns | Default | `./art squares` |
+| **squares** | Random geometric shapes | Default | `./art squares` |
 | **squares-spiral** | Spiral square patterns | Default | `./art squares spiral` |
 
 ## Command Reference
@@ -133,8 +132,8 @@ The CLI supports the following art generation commands:
 # Generate circles using a custom config file
 ./art circles -f input/config.json
 
-# Generate 10 random shapes with custom config
-./art random-shapes -c 10 -f input/config.json
+# Generate 10 squares with custom config
+./art squares -c 10 -f input/config.json
 
 # Generate dot patterns (requires larger canvas)
 ./art dot -f input/config.json
@@ -223,6 +222,7 @@ You can create custom configuration files to adjust canvas size and output locat
 
 #### Important Notes
 
+- **Command-specific prefixes**: Each art command automatically uses its own prefix for output files (e.g., `smoke-`, `squares-`, `dot-`, `hole-`, etc.) unless overridden in the config file
 - **dot command**: Requires minimum canvas size of 512x512
 - **Default size**: 300x300 (fast generation, good for testing)
 - **High resolution**: 1024x1024 or 2048x2048 (slower, higher quality)
@@ -234,7 +234,7 @@ You can create custom configuration files to adjust canvas size and output locat
 
 ```bash
 ./art circles
-# Output: output/sample-300x300_<uuid>.png
+# Output: output/circles-300x300_<uuid>.png
 ```
 
 ### Generate Multiple Images
@@ -280,7 +280,7 @@ make -f sample-Makefile all
 
 ```bash
 # Generate various art types
-./art random-shapes -c 3
+./art squares -c 3
 ./art perls -c 2
 ./art julia -c 1
 ./art smoke -c 1
